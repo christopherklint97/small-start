@@ -1,7 +1,14 @@
 name: Tests
 on:
   push:
+    branches: [main]
   pull_request:
+# A newer push to a PR cancels its superseded run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+permissions:
+  contents: read
 jobs:
   timer:
     runs-on: ubuntu-latest
